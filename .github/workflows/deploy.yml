@@ -27,14 +27,27 @@ jobs:
         run: |
           python3 - <<'PY'
           import glob, io, re
-          script = '<script id="en-only">(function(){try{localStorage.setItem("tarek-lang","en")}catch(e){}function s(){document.documentElement.lang="en";document.documentElement.dir="ltr";var b=document.getElementById("langBtn");if(b&&b.parentNode){b.parentNode.removeChild(b)}if(window.__setLang){try{window.__setLang("en")}catch(e){}}}s();document.addEventListener("DOMContentLoaded",s);setTimeout(s,200);setTimeout(s,900);setTimeout(s,2000);if(window.MutationObserver){new MutationObserver(function(){var b=document.getElementById("langBtn");if(b){b.remove()}}).observe(document.documentElement,{childList:true,subtree:true})}})();</script>'
-          for p in glob.glob('site/**/*.html', recursive=True):
-              h = io.open(p, encoding='utf-8').read()
+
+          # the i18n script builds the language and theme controls; drop the language one
+          p = 'site/site-i18n.js'
+          s = io.open(p, encoding='utf-8').read()
+          before = s.count('wrap.appendChild(langBtn);')
+          s = s.replace('wrap.appendChild(langBtn);', '')
+          s = "try{localStorage.setItem('tarek-lang','en')}catch(e){}\n" + s
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('i18n langBtn appends removed:', before, 'remaining:', s.count('appendChild(langBtn)'))
+
+          script = '<script id="en-only">(function(){try{localStorage.setItem("tarek-lang","en")}catch(e){}function s(){document.documentElement.lang="en";document.documentElement.dir="ltr";if(window.__setLang){try{window.__setLang("en")}catch(e){}}}s();document.addEventListener("DOMContentLoaded",s);setTimeout(s,300);setTimeout(s,1200)})();</script>'
+          style = '<style id="en-only-css">#langBtn,.nav__tool--lang{display:none!important}</style>'
+          for f in glob.glob('site/**/*.html', recursive=True):
+              h = io.open(f, encoding='utf-8').read()
               h = re.sub(r'<button[^>]*id="langBtn"[^>]*>.*?</button>', '', h, flags=re.S)
+              if '</head>' in h:
+                  h = h.replace('</head>', style + '</head>', 1)
               if '</body>' in h:
                   h = h.replace('</body>', script + '</body>', 1)
-              io.open(p, 'w', encoding='utf-8').write(h)
-              print('patched', p, 'langBtn left:', h.count('id="langBtn"'))
+              io.open(f, 'w', encoding='utf-8').write(h)
+              print('patched', f)
           PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
