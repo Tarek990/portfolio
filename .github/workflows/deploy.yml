@@ -37,10 +37,21 @@ jobs:
           io.open(p, 'w', encoding='utf-8').write(s)
           print('i18n langBtn appends removed:', before, 'remaining:', s.count('appendChild(langBtn)'))
 
+          # the planets stepper assumes its stage is a direct child of #work; it is not,
+          # so it threw on insertBefore before doing anything. Bail out cleanly instead.
+          p2 = 'site/motion-rail.js'
+          r = io.open(p2, encoding='utf-8').read()
+          guard = "if (!stage || !railwrap || !rail) return;"
+          if guard in r and 'stage.parentNode !== work' not in r:
+              r = r.replace(guard, guard + "\n  if (stage.parentNode !== work) return;", 1)
+          io.open(p2, 'w', encoding='utf-8').write(r)
+          print('rail guard:', 'stage.parentNode !== work' in r)
+
           script = '<script id="en-only">(function(){try{localStorage.setItem("tarek-lang","en")}catch(e){}function s(){document.documentElement.lang="en";document.documentElement.dir="ltr";if(window.__setLang){try{window.__setLang("en")}catch(e){}}}s();document.addEventListener("DOMContentLoaded",s);setTimeout(s,300);setTimeout(s,1200)})();</script>'
           style = '<style id="en-only-css">#langBtn,.nav__tool--lang{display:none!important}</style>'
           for f in glob.glob('site/**/*.html', recursive=True):
               h = io.open(f, encoding='utf-8').read()
+              h = h.replace('site-i18n.js?v=7', 'site-i18n.js?v=7e')
               h = re.sub(r'<button[^>]*id="langBtn"[^>]*>.*?</button>', '', h, flags=re.S)
               if '</head>' in h:
                   h = h.replace('</head>', style + '</head>', 1)
