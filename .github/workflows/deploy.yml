@@ -22,30 +22,26 @@ jobs:
           git clone --depth 1 --branch gh-pages https://github.com/Tarek990/portfolio-preview-next.git site
           rm -rf site/.git
           grep -rl "/portfolio-preview-next/" site | while read -r f; do sed -i 's|/portfolio-preview-next/|/portfolio/|g' "$f"; done
+          mkdir -p site/projects
+          cp card-*.jpg site/projects/ 2>/dev/null || true
           echo "files: $(find site -type f | wc -l)"
       - name: English only
         run: |
           python3 - <<'PY'
           import glob, io, re
 
-          # the i18n script builds the language and theme controls; drop the language one
           p = 'site/site-i18n.js'
           s = io.open(p, encoding='utf-8').read()
-          before = s.count('wrap.appendChild(langBtn);')
           s = s.replace('wrap.appendChild(langBtn);', '')
           s = "try{localStorage.setItem('tarek-lang','en')}catch(e){}\n" + s
           io.open(p, 'w', encoding='utf-8').write(s)
-          print('i18n langBtn appends removed:', before, 'remaining:', s.count('appendChild(langBtn)'))
 
-          # the planets stepper assumes its stage is a direct child of #work; it is not,
-          # so it threw on insertBefore before doing anything. Bail out cleanly instead.
           p2 = 'site/motion-rail.js'
           r = io.open(p2, encoding='utf-8').read()
           guard = "if (!stage || !railwrap || !rail) return;"
           if guard in r and 'stage.parentNode !== work' not in r:
               r = r.replace(guard, guard + "\n  if (stage.parentNode !== work) return;", 1)
           io.open(p2, 'w', encoding='utf-8').write(r)
-          print('rail guard:', 'stage.parentNode !== work' in r)
 
           script = '<script id="en-only">(function(){try{localStorage.setItem("tarek-lang","en")}catch(e){}function s(){document.documentElement.lang="en";document.documentElement.dir="ltr";if(window.__setLang){try{window.__setLang("en")}catch(e){}}}s();document.addEventListener("DOMContentLoaded",s);setTimeout(s,300);setTimeout(s,1200)})();</script>'
           style = '<style id="en-only-css">#langBtn,.nav__tool--lang{display:none!important}</style>'
@@ -59,7 +55,71 @@ jobs:
               if '</body>' in h:
                   h = h.replace('</body>', script + '</body>', 1)
               io.open(f, 'w', encoding='utf-8').write(h)
-              print('patched', f)
+          PY
+      - name: Five projects
+        run: |
+          python3 - <<'PY'
+          import io, re
+
+          cards = [
+              dict(url='https://benaa.com.sa', img='card-benaa.jpg', title='Benaa',
+                   alt='Benaa construction materials marketplace',
+                   desc='Construction-materials marketplace: product categories, a supplier directory, cart and quick quote requests, with a location picker and an Arabic/English switch.',
+                   tags=['Marketplace', 'Cart', 'Quotes', 'AR / EN']),
+              dict(url='https://drwaelmansour.com', img='card-drwael.jpg', title='Dr Wael Mansour',
+                   alt='Dr Wael Mansour orthopaedic oncology site',
+                   desc='Orthopaedic oncology practice site: doctor profile, articles, patient stories, FAQs and appointment booking.',
+                   tags=['Clinic', 'Articles', 'Booking']),
+              dict(url='https://next-play-digital.geexar.dev', img='card-npd.jpg', title='Next Play Digital (NPD)',
+                   alt='Next Play Digital storefront',
+                   desc='Electronics, fashion, books and digital gift cards in one store: category browse, search, popular and discounted products, cart and account.',
+                   tags=['Store', 'Search', 'Cart', 'Account']),
+              dict(url='https://giftcards-f.geexar.dev', img='card-geecard.jpg', title='geecard',
+                   alt='geecard gift cards storefront',
+                   desc='Gift cards and game top-ups storefront: category browse, featured gifts, discounted and limited offers, brand logos and a blog.',
+                   tags=['Gift cards', 'Top-ups', 'Offers']),
+              dict(url='https://panda-s.geexar.dev', img='card-panda.jpg', title='Panda',
+                   alt='Panda admin dashboard sign-in',
+                   desc='E-commerce admin dashboard behind a sign-in: email and password login with remember-me and password recovery.',
+                   tags=['Admin', 'Sign-in']),
+          ]
+
+          tpl = '''<article class="project project--wide project--flip" data-reveal>
+            <a class="project__link" data-cursor="Open" href="%(url)s" target="_blank" rel="noopener">
+              <div class="project__media tilt" data-tilt>
+                <img src="/portfolio/projects/%(img)s" alt="%(alt)s" loading="lazy">
+                <span class="project__index">%(n)s</span>
+              </div>
+              <div class="project__body">
+                <h3>%(title)s</h3>
+                <p>%(desc)s</p>
+                <ul class="tags">%(tags)s</ul>
+                <span class="project__cta">Open live site <i data-te-arrow="\u2197">\u2197</i></span>
+              </div>
+              <div class="project__back"><b>%(title)s</b>
+                <ul class="tags">%(tags)s</ul>
+                <span class="project__back-cta">Open live site</span>
+                <span class="project__back-note">drag the card again to turn it back</span>
+              </div>
+            </a>
+          </article>'''
+
+          out = []
+          for i, c in enumerate(cards, 1):
+              c['n'] = '%02d' % i
+              c['tags'] = ''.join('<li>%s</li>' % t for t in c['tags'])
+              out.append(tpl % c)
+          block = '\n'.join(out)
+
+          p = 'site/index.html'
+          h = io.open(p, encoding='utf-8').read()
+          before = len(re.findall(r'<article class="project', h))
+          h = re.sub(r'<article class="project[\s\S]*?</article>', '', h)
+          m = re.search(r'<div class="work__grid"[^>]*>', h)
+          assert m, 'no work__grid'
+          h = h[:m.end()] + '\n' + block + '\n' + h[m.end():]
+          io.open(p, 'w', encoding='utf-8').write(h)
+          print('cards replaced:', before, '->', len(re.findall(r'<article class="project', h)))
           PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
