@@ -142,7 +142,12 @@ jobs:
             'set(s,"position","static");set(s,"top","auto");set(s,"height","auto");'
             'set(g,"display","flex");set(g,"flex-direction","column");set(g,"flex-wrap","nowrap");set(g,"gap","22px");set(g,"width","auto");set(g,"max-width","100%");set(g,"height","auto");set(g,"padding","0");set(g,"margin","0");set(g,"transform","none");set(g,"overflow","visible");'
             '}'
-            'fix();setTimeout(fix,400);setTimeout(fix,1200);setTimeout(fix,2600);setTimeout(fix,4000);})();')
+            'var clear=function(){if(window.innerWidth>760)return;'
+            'var t=g.style.getPropertyValue("transform");'
+            'if(t&&t!=="none")g.style.setProperty("transform","none","important");'
+            'if(g.style.getPropertyValue("left"))g.style.setProperty("left","auto","important");};'
+            'try{new MutationObserver(clear).observe(g,{attributes:true,attributeFilter:["style"]})}catch(e){}'
+            'fix();setTimeout(fix,400);setTimeout(fix,1200);setTimeout(fix,2600);setTimeout(fix,4000);setInterval(clear,250);})();')
           f = 'site/index.html'
           h = io.open(f, encoding='utf-8').read()
           if 'mobile-projects-css' not in h:
