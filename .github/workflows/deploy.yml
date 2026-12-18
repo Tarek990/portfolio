@@ -17,6 +17,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - name: Fetch the built site
         run: |
           git clone --depth 1 --branch gh-pages https://github.com/Tarek990/portfolio-preview-next.git site
