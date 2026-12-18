@@ -122,6 +122,31 @@ jobs:
           io.open(p, 'w', encoding='utf-8').write(h)
           print('cards replaced:', before, '->', len(re.findall(r'<article class="project', h)))
           PY
+      - name: Mobile projects
+        run: |
+          python3 - <<'PY'
+          import io
+          CSS = ('@media (max-width:760px){'
+            'html body #work .work__gridwrap .work__gridsticky .work__grid{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:22px!important;width:100%!important;max-width:100%!important;height:auto!important;padding:0!important;margin:0!important;transform:none!important;overflow:visible!important}'
+            'html body #work .work__gridwrap .work__gridsticky .work__grid article.project{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important}'
+            'html body #work .project__link{transform:none!important;filter:none!important}'
+            'html body #work .work__gridwrap,html body #work .work__gridsticky{position:static!important;height:auto!important;top:auto!important}'
+            '}')
+          JS = ('(function(){function fix(){'
+            'if(window.innerWidth>760)return;'
+            'var w=document.querySelector("#work .work__gridwrap"),s=document.querySelector("#work .work__gridsticky"),g=document.querySelector("#work .work__grid");'
+            'if(!g)return;'
+            '[w,s,g].forEach(function(e){if(!e)return;["height","margin-bottom","position","top","width","overflow","flex","min-height"].forEach(function(p){e.style.removeProperty(p)})});'
+            '}'
+            'fix();setTimeout(fix,400);setTimeout(fix,1200);setTimeout(fix,2600);})();')
+          f = 'site/index.html'
+          h = io.open(f, encoding='utf-8').read()
+          if 'mobile-projects-css' not in h:
+              h = h.replace('</head>', '<style id="mobile-projects-css">' + CSS + '</style></head>', 1)
+              h = h.replace('</body>', '<script id="mobile-projects">' + JS + '</script></body>', 1)
+          io.open(f, 'w', encoding='utf-8').write(h)
+          print('mobile block added')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
