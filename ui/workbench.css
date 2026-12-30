@@ -23,6 +23,9 @@
 #hero .portrait { max-width: 420px; width: 100%; margin-left: auto; }
 #hero .portrait__img { max-height: 30vh; width: auto; }
 
+/* keep the wordmark inside its column beside the specimen */
+#hero .hero__title { font-size: clamp(2.6rem, 7.4vw, 6.6rem) !important; }
+
 /* 3. the specimen: a small working window over the work */
 .wb-spec {
   border: 1px solid rgba(255, 255, 255, 0.14);
