@@ -119,6 +119,8 @@
   #hero .hero__visual { margin-top: 20px; }
 }
 
+#work .work__gridwrap { padding-top: 0 !important; min-height: 0 !important; }
+
 /* ---------- projects: horizontal snap rail of colour-coded cards ---------- */
 #work .wb-rail { display: none !important; }
 #work .work__grid {
