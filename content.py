@@ -8,6 +8,7 @@ Every replacement is anchored on text that exists in the preview build and
 must match exactly once, so a silent miss fails the deploy instead of
 shipping half-updated copy.
 """
+import base64
 import io
 import os
 import re
@@ -33,8 +34,8 @@ ABOUT_LEAD = """I'm Tarek, a front-end developer in Mansoura, Egypt,
             TypeScript, style them with Tailwind CSS, and wire them to REST
             APIs."""
 
-ABOUT_P1 = """At geexar I work on the Panda admin dashboard and the
-              Next Play Digital storefront: reusable React components,
+ABOUT_P1 = """At geexar I work on Benaa, Dr Wael Mansour's website, geecard,
+              the Next Play Digital storefront and the Panda admin dashboard: reusable React components,
               responsive layouts and REST API integration. Before that,
               front-end work at Insight, a React and TypeScript internship at
               Zikola, a summer internship at Codveda in 2024, and freelance
@@ -101,8 +102,8 @@ TIMELINE = """<div class="timeline">
             <div class="timeline__what">
               <h3>Frontend Developer <em>· geexar</em></h3>
               <p>
-                Front-end features for geexar web products, including the Panda
-                admin dashboard and the Next Play Digital storefront: reusable
+                Front-end features for Benaa, Dr Wael Mansour's website, geecard,
+                Next Play Digital and the Panda admin dashboard: reusable
                 React components, responsive layouts and REST API integration.
               </p>
             </div>
@@ -222,35 +223,37 @@ def patch_index(h):
     cards = [
         (
             "Benaa",
-            "Construction-materials marketplace: product categories, search, "
-            "location-based availability, cart and quote requests, with an "
-            "Arabic/English switch.",
-            ["Marketplace", "Cart", "Quotes", "AR / EN"],
+            "Front-end work on a multi-supplier marketplace for construction and "
+            "finishing materials: location-based product categories, cart, "
+            "quick price-quote requests and service-provider registration.",
+            ["Marketplace", "Location", "Quotes", "Cart"],
         ),
         (
             "Dr Wael Mansour",
-            "Medical practice website: doctor profile, clinical services, "
-            "medical articles and patient FAQs.",
-            ["Clinic", "Articles", "FAQ"],
+            "Front-end work on an Arabic website for a bone tumour surgeon: "
+            "appointment booking, services, health articles and videos, patient "
+            "reviews, FAQs, WhatsApp contact and clinic map.",
+            ["Healthcare", "Booking", "Articles", "Arabic RTL"],
         ),
         (
             "Next Play Digital (NPD)",
-            "Marketplace for electronics, fashion, sports and books alongside "
-            "digital gift cards and game CD keys: category browsing, product "
-            "listings and discounted pricing.",
-            ["Marketplace", "Search", "Cart", "Account"],
+            "Front-end work on an e-commerce marketplace for electronics, books "
+            "and digital cards: product search, category browsing, best sellers, "
+            "cart, user account and WhatsApp support.",
+            ["E-commerce", "Search", "Cart", "Account"],
         ),
         (
             "geecard",
-            "Gift cards and game top-ups storefront: brand gift cards, "
-            "discounted digital products, category browsing and featured "
-            "offers.",
+            "Front-end work on a storefront for gift cards and game top-ups: "
+            "category navigation, best sellers, featured offers and a brand "
+            "showcase.",
             ["Gift cards", "Top-ups", "Offers"],
         ),
         (
             "Panda",
-            "Sign-in-protected admin panel for the Panda e-commerce platform: "
-            "authentication, tables, forms and data views.",
+            "Front-end work on the admin dashboard of an e-commerce platform: "
+            "Arabic sign-in with remember-me and password recovery, plus tables, "
+            "forms and data views.",
             ["Admin", "Auth", "Tables", "Forms"],
         ),
     ]
@@ -262,9 +265,10 @@ def patch_index(h):
     )
     # Next.js re-applies its metadata on hydration from the payload, so the
     # old title string is replaced there too.
-    h = h.replace(
-        "Tarek Eltohamy - Front-End Developer",
+    h = re.sub(
+        r"Tarek Eltohamy - Front-End Developer(?! \()",
         "Tarek Eltohamy - Front-End Developer (React, Next.js, TypeScript)",
+        h,
     )
     for title, desc, tags in cards:
         tag_html = '<ul class="tags">' + "".join("<li>%s</li>" % t for t in tags) + "</ul>"
@@ -273,13 +277,16 @@ def patch_index(h):
             r'<ul class="tags">.*?</ul>'
         )
         h = sub1(h, pattern, lambda m, d=desc, t=tag_html: m.group(1) + "<p>" + d + "</p>" + m.group(2) + t, "project " + title)
+        back = r'(<div class="project__back"><b>' + re.escape(title) + r'</b>\s*)<ul class="tags">.*?</ul>'
+        h = sub1(h, back, lambda m, t=tag_html: m.group(1) + t, "card back " + title)
     return h
 
 
 # ---------------------------------------------------------------- about.html
 ABOUT_PAGE_WHO = """Since then I've worked as a front-end developer at
-            <strong>geexar</strong>, building features for the Panda admin
-            dashboard and the Next Play Digital storefront, after a full-time
+            <strong>geexar</strong>, working on Benaa, Dr Wael
+            Mansour's website, geecard, Next Play Digital and the Panda admin
+            dashboard, after a full-time
             role at <strong>Insight</strong>, a React and TypeScript internship
             at <strong>Zikola</strong>, a UI internship at
             <strong>Codveda</strong> in the summer of 2024, and
@@ -291,8 +298,8 @@ ABOUT_PAGE_WHO = """Since then I've worked as a front-end developer at
 
 ABOUT_PAGE_EXP = """<h3>Frontend Developer — geexar (Jun 2026 – present)</h3>
           <p>
-            Front-end features for geexar web products, including the Panda
-            admin dashboard and the Next Play Digital storefront: reusable React
+            Front-end features for Benaa, Dr Wael Mansour's website, geecard,
+            Next Play Digital and the Panda admin dashboard: reusable React
             components, responsive layouts and REST API integration.
           </p>
 
@@ -325,40 +332,24 @@ ABOUT_PAGE_EXP = """<h3>Frontend Developer — geexar (Jun 2026 – present)</h3
 
 ABOUT_PAGE_PROJECTS = """<ul>
             <li>
-              <a href="https://benaa.com.sa" target="_blank" rel="noopener"
-                >Benaa</a
-              >
-              — construction-materials marketplace: product categories, search,
-              location-based availability, cart and quote requests.
+              <a href="https://benaa.com.sa" target="_blank" rel="noopener">Benaa</a>
+              — multi-supplier marketplace for construction materials, with price-quote requests and a cart.
             </li>
             <li>
-              <a href="https://drwaelmansour.com" target="_blank" rel="noopener"
-                >Dr Wael Mansour</a
-              >
-              — medical practice website: doctor profile, clinical services,
-              medical articles and patient FAQs.
+              <a href="https://drwaelmansour.com" target="_blank" rel="noopener">Dr Wael Mansour</a>
+              — Arabic website for a bone tumour surgeon, with booking, articles, reviews and FAQs.
             </li>
             <li>
-              <a href="https://next-play-digital.geexar.dev" target="_blank" rel="noopener"
-                >Next Play Digital (NPD)</a
-              >
-              — marketplace for electronics, fashion, sports and books alongside
-              digital gift cards and game CD keys, with category browsing,
-              product listings and discounted pricing.
+              <a href="https://next-play-digital.geexar.dev" target="_blank" rel="noopener">Next Play Digital (NPD)</a>
+              — e-commerce marketplace with search, categories, cart and account.
             </li>
             <li>
-              <a href="https://giftcards-f.geexar.dev" target="_blank" rel="noopener"
-                >geecard</a
-              >
-              — gift cards and game top-ups storefront with category browsing
-              and featured offers.
+              <a href="https://giftcards-f.geexar.dev" target="_blank" rel="noopener">geecard</a>
+              — gift cards and game top-ups storefront.
             </li>
             <li>
-              <a href="https://panda-s.geexar.dev" target="_blank" rel="noopener"
-                >Panda</a
-              >
-              — sign-in-protected admin panel for the Panda e-commerce platform:
-              authentication, tables, forms and data views.
+              <a href="https://panda-s.geexar.dev" target="_blank" rel="noopener">Panda</a>
+              — sign-in-protected admin dashboard for an e-commerce platform.
             </li>
           </ul>"""
 
@@ -372,14 +363,32 @@ def patch_about(h):
         "about page experience",
     )
     h = sub1(h, r'<h2>Selected projects</h2>\s*<ul>.*?</ul>', "<h2>Selected projects</h2>\n          " + ABOUT_PAGE_PROJECTS, "about page projects")
+    h = sub1(h, r"\(Panda and a second analytics\s+dashboard\)", "(mainly the Panda dashboard)", "about dashboards")
+    h = sub1(h, r"from a medical practice site to\s+single-page", "including single-page", "about landing pages")
+    old = r"A construction-materials marketplace \(Benaa\).*?landing\s+pages\."
+    new = ("Benaa (construction-materials marketplace), Dr Wael Mansour's medical "
+           "website, Next Play Digital, geecard and the Panda admin dashboard, "
+           "plus client landing pages.")
+    h, n = re.subn(old, new, h, flags=re.S)
+    if n != 2:
+        raise SystemExit("content.py: about FAQ matched %d times" % n)
     return h
+
+
+def patch_cv(h):
+    """Point the Download CV button at the current cv.pdf kept beside this file."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cv.pdf")
+    with open(path, "rb") as f:
+        data = base64.b64encode(f.read()).decode("ascii")
+    return sub1(h, r"data:application/pdf;base64,[A-Za-z0-9+/=]+",
+                lambda m: "data:application/pdf;base64," + data, "cv")
 
 
 def main():
     index = os.path.join(ROOT, "index.html")
     about = os.path.join(ROOT, "about.html")
     h = io.open(index, encoding="utf-8").read()
-    h = patch_index(h)
+    h = patch_cv(patch_index(h))
     io.open(index, "w", encoding="utf-8").write(h)
     print("content.py: index.html rewritten")
     if os.path.exists(about):
