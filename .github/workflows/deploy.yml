@@ -18,154 +18,25 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch the built site
+      - name: Assemble the site
         run: |
-          git clone --depth 1 --branch gh-pages https://github.com/Tarek990/portfolio-preview-next.git site
-          rm -rf site/.git
-          grep -rl "/portfolio-preview-next/" site | while read -r f; do sed -i 's|/portfolio-preview-next/|/portfolio/|g' "$f"; done
-          mkdir -p site/projects
-          cp card-*.jpg site/projects/ 2>/dev/null || true
-          echo "files: $(find site -type f | wc -l)"
-      - name: English only
-        run: |
-          python3 - <<'PY'
-          import glob, io, re
-
-          p = 'site/site-i18n.js'
-          s = io.open(p, encoding='utf-8').read()
-          s = s.replace('wrap.appendChild(langBtn);', '')
-          s = "try{localStorage.setItem('tarek-lang','en')}catch(e){}\n" + s
-          io.open(p, 'w', encoding='utf-8').write(s)
-
-          p2 = 'site/motion-rail.js'
-          r = io.open(p2, encoding='utf-8').read()
-          guard = "if (!stage || !railwrap || !rail) return;"
-          if guard in r and 'stage.parentNode !== work' not in r:
-              r = r.replace(guard, guard + "\n  if (stage.parentNode !== work) return;", 1)
-          io.open(p2, 'w', encoding='utf-8').write(r)
-
-          script = '<script id="en-only">(function(){try{localStorage.setItem("tarek-lang","en")}catch(e){}function s(){document.documentElement.lang="en";document.documentElement.dir="ltr";if(window.__setLang){try{window.__setLang("en")}catch(e){}}}s();document.addEventListener("DOMContentLoaded",s);setTimeout(s,300);setTimeout(s,1200)})();</script>'
-          style = '<style id="en-only-css">#langBtn,.nav__tool--lang{display:none!important}</style>'
-          for f in glob.glob('site/**/*.html', recursive=True):
-              h = io.open(f, encoding='utf-8').read()
-              h = h.replace('site-i18n.js?v=7', 'site-i18n.js?v=7e')
-              h = h.replace('motion-rail.js?v=29', 'motion-rail.js?v=29e')
-              h = re.sub(r'<button[^>]*id="langBtn"[^>]*>.*?</button>', '', h, flags=re.S)
-              if '</head>' in h:
-                  h = h.replace('</head>', style + '</head>', 1)
-              if '</body>' in h:
-                  h = h.replace('</body>', script + '</body>', 1)
-              io.open(f, 'w', encoding='utf-8').write(h)
-          PY
-      - name: Five projects
-        run: |
-          python3 - <<'PY'
-          import io, re
-
-          cards = [
-              dict(url='https://benaa.com.sa', img='card-benaa.jpg', title='Benaa',
-                   alt='Benaa construction materials marketplace',
-                   desc='Construction-materials marketplace: product categories, a supplier directory, cart and quick quote requests, with a location picker and an Arabic/English switch.',
-                   tags=['Marketplace', 'Cart', 'Quotes', 'AR / EN']),
-              dict(url='https://drwaelmansour.com', img='card-drwael.jpg', title='Dr Wael Mansour',
-                   alt='Dr Wael Mansour orthopaedic oncology site',
-                   desc='Orthopaedic oncology practice site: doctor profile, articles, patient stories, FAQs and appointment booking.',
-                   tags=['Clinic', 'Articles', 'Booking']),
-              dict(url='https://next-play-digital.geexar.dev', img='card-npd.jpg', title='Next Play Digital (NPD)',
-                   alt='Next Play Digital storefront',
-                   desc='Electronics, fashion, books and digital gift cards in one store: category browse, search, popular and discounted products, cart and account.',
-                   tags=['Store', 'Search', 'Cart', 'Account']),
-              dict(url='https://giftcards-f.geexar.dev', img='card-geecard.jpg', title='geecard',
-                   alt='geecard gift cards storefront',
-                   desc='Gift cards and game top-ups storefront: category browse, featured gifts, discounted and limited offers, brand logos and a blog.',
-                   tags=['Gift cards', 'Top-ups', 'Offers']),
-              dict(url='https://panda-s.geexar.dev', img='card-panda.jpg', title='Panda',
-                   alt='Panda admin dashboard sign-in',
-                   desc='E-commerce admin dashboard behind a sign-in: email and password login with remember-me and password recovery.',
-                   tags=['Admin', 'Sign-in']),
-          ]
-
-          tpl = '''<article class="project project--wide project--flip" data-reveal>
-            <a class="project__link" data-cursor="Open" href="%(url)s" target="_blank" rel="noopener">
-              <div class="project__media tilt" data-tilt>
-                <img src="/portfolio/projects/%(img)s" alt="%(alt)s" loading="lazy">
-                <span class="project__index">%(n)s</span>
-              </div>
-              <div class="project__body">
-                <h3>%(title)s</h3>
-                <p>%(desc)s</p>
-                <ul class="tags">%(tags)s</ul>
-                <span class="project__cta">Open live site <i data-te-arrow="\u2197">\u2197</i></span>
-              </div>
-              <div class="project__back"><b>%(title)s</b>
-                <ul class="tags">%(tags)s</ul>
-                <span class="project__back-cta">Open live site</span>
-                <span class="project__back-note">drag the card again to turn it back</span>
-              </div>
-            </a>
-          </article>'''
-
-          out = []
-          for i, c in enumerate(cards, 1):
-              c['n'] = '%02d' % i
-              c['tags'] = ''.join('<li>%s</li>' % t for t in c['tags'])
-              out.append(tpl % c)
-          block = '\n'.join(out)
-
-          p = 'site/index.html'
-          h = io.open(p, encoding='utf-8').read()
-          before = len(re.findall(r'<article class="project', h))
-          h = re.sub(r'<article class="project[\s\S]*?</article>', '', h)
-          m = re.search(r'<div class="work__grid"[^>]*>', h)
-          assert m, 'no work__grid'
-          h = h[:m.end()] + '\n' + block + '\n' + h[m.end():]
-          io.open(p, 'w', encoding='utf-8').write(h)
-          print('cards replaced:', before, '->', len(re.findall(r'<article class="project', h)))
-          PY
-      - name: Mobile projects
-        run: |
-          python3 - <<'PY'
-          import io
-          CSS = ('@media (max-width:760px){'
-            'html body #work .work__gridwrap .work__gridsticky .work__grid{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:22px!important;width:100%!important;max-width:100%!important;height:auto!important;padding:0!important;margin:0!important;transform:none!important;overflow:visible!important}'
-            'html body #work .work__gridwrap .work__gridsticky .work__grid article.project{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 0 auto!important}'
-            'html body #work .project__link{transform:none!important;filter:none!important}'
-            'html body #work .work__gridwrap{position:static!important;left:auto!important;right:auto!important;margin:0!important;padding:0!important;width:100%!important;max-width:none!important;height:auto!important}'
-            'html body #work .work__gridsticky{position:static!important;top:auto!important;height:auto!important}'
-            '#mob-projects{display:flex!important;flex-direction:column!important;gap:22px!important;width:100%!important}#mob-projects article.project{width:100%!important;max-width:100%!important}'
-            '}')
-          JS = ('(function(){'
-            'function fix(){'
-            'if(window.innerWidth>760)return;'
-            'var w=document.querySelector("#work .work__gridwrap"),s=document.querySelector("#work .work__gridsticky"),g=document.querySelector("#work .work__grid");'
-            'if(!g)return;'
-            'var set=function(e,k,v){if(e)e.style.setProperty(k,v,"important")};'
-            'set(w,"position","static");set(w,"left","auto");set(w,"right","auto");set(w,"margin","0");set(w,"padding","0");set(w,"width","100%");set(w,"max-width","none");set(w,"height","auto");'
-            'set(s,"position","static");set(s,"top","auto");set(s,"height","auto");set(s,"overflow","visible");set(s,"display","block");'
-            'var host=document.getElementById("mob-projects");'
-            'if(!host){host=document.createElement("div");host.id="mob-projects";g.parentNode.insertBefore(host,g.nextSibling);}'
-            'var cards=[].slice.call(g.querySelectorAll("article.project"));'
-            'cards.forEach(function(c){if(c.parentNode!==host)host.appendChild(c);'
-            '["position","left","top","transform","translate","opacity","filter","margin","min-width","max-width","flex","order"].forEach(function(k){c.style.removeProperty(k)});'
-            'set(c,"width","100%");set(c,"max-width","100%");set(c,"transform","none");set(c,"opacity","1");set(c,"filter","none");set(c,"position","static");set(c,"left","auto");set(c,"margin","0");'
-            'var l=c.querySelector(".project__link");if(l){set(l,"transform","none");set(l,"filter","none");}});'
-            'set(g,"display","none");'
-            '}'
-            'fix();setTimeout(fix,400);setTimeout(fix,1200);setTimeout(fix,2600);setTimeout(fix,4000);setInterval(fix,600);})();')
-          f = 'site/index.html'
-          h = io.open(f, encoding='utf-8').read()
-          if 'mobile-projects-css' not in h:
-              h = h.replace('</head>', '<style id="mobile-projects-css">' + CSS + '</style></head>', 1)
-              h = h.replace('</body>', '<script id="mobile-projects">' + JS + '</script></body>', 1)
-          io.open(f, 'w', encoding='utf-8').write(h)
-          print('mobile block added')
-          PY
-      - name: Content from CV
-        run: |
-          python3 content.py site
+          set -e
+          rm -rf _out
+          mkdir -p _out/projects
+          cp -r site/. _out/
+          for name in benaa drwael npd geecard panda; do
+            cp "card-$name.jpg" "_out/projects/card-$name.jpg"
+          done
+          cp CV.pdf _out/CV.pdf
+          test -f _out/index.html
+          test -f _out/about.html
+          test -f _out/styles.css
+          test -f _out/projects/card-benaa.jpg
+          test -f _out/CV.pdf
+          ls -la _out _out/projects
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _out
       - id: deployment
         uses: actions/deploy-pages@v4
