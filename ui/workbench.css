@@ -121,6 +121,10 @@
 
 #work .work__gridwrap { padding-top: 0 !important; min-height: 0 !important; }
 
+#work .work__gridwrap { height: auto !important; min-height: 0 !important; }
+#work .work__gridsticky { position: static !important; top: auto !important; height: auto !important; transform: none !important; }
+@media (max-width: 860px) { #hero { padding-bottom: 112px !important; } }
+
 /* ---------- projects: horizontal snap rail of colour-coded cards ---------- */
 #work .wb-rail { display: none !important; }
 #work .work__grid {
