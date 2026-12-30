@@ -166,6 +166,8 @@ jobs:
           python3 content.py site
       - name: Workbench UI
         run: |
+          mkdir -p site/ui
+          cp ui/workbench.css ui/workbench.js site/ui/
           python3 - <<'PY'
           import io
           p = 'site/index.html'
