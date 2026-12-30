@@ -160,6 +160,9 @@ jobs:
           io.open(f, 'w', encoding='utf-8').write(h)
           print('mobile block added')
           PY
+      - name: Content from CV
+        run: |
+          python3 content.py site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
