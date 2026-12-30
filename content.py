@@ -260,6 +260,12 @@ def patch_index(h):
         "<title>Tarek Eltohamy - Front-End Developer (React, Next.js, TypeScript)</title>",
         "title",
     )
+    # Next.js re-applies its metadata on hydration from the payload, so the
+    # old title string is replaced there too.
+    h = h.replace(
+        "Tarek Eltohamy - Front-End Developer",
+        "Tarek Eltohamy - Front-End Developer (React, Next.js, TypeScript)",
+    )
     for title, desc, tags in cards:
         tag_html = '<ul class="tags">' + "".join("<li>%s</li>" % t for t in tags) + "</ul>"
         pattern = (
