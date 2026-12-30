@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch the built site
         run: |
+          rm -rf site
           git clone --depth 1 --branch gh-pages https://github.com/Tarek990/portfolio-preview-next.git site
           rm -rf site/.git
           grep -rl "/portfolio-preview-next/" site | while read -r f; do sed -i 's|/portfolio-preview-next/|/portfolio/|g' "$f"; done
