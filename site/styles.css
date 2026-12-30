@@ -299,5 +299,11 @@ h2 .num {
     gap: 0.25rem;
   }
   .when, .skills dt { padding-top: 0; }
-  .masthead__row { font-size: 0.75rem; }
+  .masthead__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
 }
