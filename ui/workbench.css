@@ -113,6 +113,12 @@
 }
 .wb-spec__open:hover { opacity: 0.8; }
 
+@media (max-width: 860px) {
+  #hero .hero__inner { display: block !important; }
+  #hero .hero__inner > .wb-spec { max-width: none; margin-top: 22px; }
+  #hero .hero__visual { margin-top: 20px; }
+}
+
 /* ---------- projects: horizontal snap rail of colour-coded cards ---------- */
 #work .wb-rail { display: none !important; }
 #work .work__grid {
