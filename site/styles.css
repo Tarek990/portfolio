@@ -1,0 +1,303 @@
+/* Tarek Eltohamy — portfolio
+   Paper, ink, one accent. Hand-written; no framework, no utility classes. */
+
+:root {
+  --paper: #f4f0e6;
+  --paper-deep: #ebe5d7;
+  --ink: #17140f;
+  --muted: #6d6458;
+  --rule: #d3c9b6;
+  --accent: #9d3b1f;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --measure: 34rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.62;
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 3px; }
+a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 16px;
+  top: 16px;
+  background: var(--paper);
+  padding: 8px 12px;
+  z-index: 9;
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 0;
+}
+
+.masthead__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.7rem;
+}
+.masthead__row p { margin: 0; }
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 2.6rem 0 1.4rem;
+  max-width: 20ch;
+}
+
+.lede {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.32rem);
+  line-height: 1.55;
+  max-width: 40rem;
+  margin: 0 0 2rem;
+}
+.lede strong { font-weight: 500; }
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.9rem;
+  margin-bottom: 4rem;
+}
+.jump a { text-decoration: none; color: var(--muted); }
+.jump a:hover { color: var(--accent); }
+
+/* ---------- sections ---------- */
+
+main, .colophon {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.block { margin: 0 0 5rem; }
+
+h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: 1px solid var(--ink);
+  padding-top: 0.6rem;
+  margin: 0 0 2rem;
+}
+h2 .num {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--accent);
+  min-width: 1.4rem;
+}
+
+.block__note {
+  color: var(--muted);
+  max-width: var(--measure);
+  margin: -1.2rem 0 2.6rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- work ---------- */
+
+.piece {
+  margin: 0 0 4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.piece__shot {
+  display: block;
+  border: 1px solid var(--rule);
+  background: var(--paper-deep);
+  line-height: 0;
+}
+.piece__shot img {
+  width: 100%;
+  transition: opacity 160ms ease;
+}
+.piece__shot:hover img { opacity: 0.88; }
+
+.piece__text { max-width: var(--measure); }
+
+.piece__text h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin: 0 0 0.35rem;
+}
+.piece__text p { margin: 0 0 0.6rem; }
+
+.piece__link {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.piece__link a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.piece__link a:hover { border-color: var(--accent); }
+
+/* ---------- prose ---------- */
+
+.prose { max-width: var(--measure); }
+.prose p { margin: 0 0 1.15rem; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* ---------- experience ---------- */
+
+.jobs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 46rem;
+}
+.jobs li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--rule);
+}
+.jobs li:last-child { border-bottom: 1px solid var(--rule); }
+
+.when {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.15rem;
+}
+
+.job h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.18rem;
+  margin: 0 0 0.3rem;
+}
+.job p { margin: 0; font-size: 0.97rem; }
+
+/* ---------- skills ---------- */
+
+.skills {
+  margin: 0;
+  max-width: 46rem;
+}
+.skills > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.05rem 0;
+  border-top: 1px solid var(--rule);
+}
+.skills > div:last-child { border-bottom: 1px solid var(--rule); }
+.skills dt {
+  font-size: 0.86rem;
+  color: var(--muted);
+  padding-top: 0.15rem;
+}
+.skills dd { margin: 0; font-size: 0.97rem; }
+
+/* ---------- colophon / contact ---------- */
+
+.colophon {
+  padding-bottom: 4rem;
+  margin-top: 1rem;
+}
+
+.big {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  max-width: 24ch;
+}
+.big a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.big a:hover { border-color: var(--accent); }
+
+.contactline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0 0 1.4rem;
+}
+.contactline a { text-decoration: none; }
+.contactline a:hover { color: var(--accent); }
+
+.small {
+  font-size: 0.86rem;
+  color: var(--muted);
+  max-width: 34rem;
+  margin: 0 0 0.6rem;
+}
+
+.colophon__note {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  margin-top: 2rem;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .masthead { padding: 2.2rem 1.15rem 0; }
+  main, .colophon { padding: 0 1.15rem; }
+  h1 { margin-top: 1.9rem; }
+  .jump { gap: 1rem; font-size: 0.86rem; margin-bottom: 3rem; }
+  .block { margin-bottom: 3.4rem; }
+  .piece { margin-bottom: 2.8rem; }
+  .jobs li,
+  .skills > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+  .when, .skills dt { padding-top: 0; }
+  .masthead__row { font-size: 0.75rem; }
+}
