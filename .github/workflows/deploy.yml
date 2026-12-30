@@ -164,6 +164,22 @@ jobs:
       - name: Content from CV
         run: |
           python3 content.py site
+      - name: Workbench UI
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'site/index.html'
+          s = io.open(p, encoding='utf-8').read()
+          css = '<link rel="stylesheet" href="/portfolio/ui/workbench.css">'
+          js = '<script src="/portfolio/ui/workbench.js" defer></script>'
+          if 'workbench.css' not in s and '</head>' in s:
+              s = s.replace('</head>', css + '</head>', 1)
+          if 'workbench.js' not in s and '</body>' in s:
+              s = s.replace('</body>', js + '</body>', 1)
+          s = s.replace('(React, Next.js, TypeScript) (React, Next.js, TypeScript)', '(React, Next.js, TypeScript)')
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('workbench injected')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
