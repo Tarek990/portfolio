@@ -474,6 +474,22 @@ html.lock{overflow:hidden}
 .skyw canvas{display:block;position:sticky;top:0;width:100%;height:100vh;height:100lvh}
 section>.wrap,section>.show,section>.slider,section>.pin{z-index:2}
 section>.wrap,section>.show,section>.slider{position:relative}
+/* skills as planets around the astronaut */
+.galaxy{margin:0 0 34px}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.gtabs button{font:800 14px/1.4 Body,system-ui,sans-serif;cursor:pointer;background:#1d2338;color:#f4f1ea;border:2px solid #f4f1ea55;border-radius:99px;padding:8px 14px}
+.gtabs button[aria-pressed="true"]{background:#ffb547;border-color:#ffb547;color:#1b1a2e}
+.space{position:relative;height:360px;max-width:640px;margin:8px auto 0;user-select:none;-webkit-user-select:none}
+.space .ring{position:absolute;border:2px dashed #f4f1ea33;border-radius:50%;pointer-events:none}
+.space .hub{position:absolute;left:50%;top:50%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;z-index:50;box-shadow:0 0 34px #ffb54788;overflow:hidden;background:#ffb547}
+.space .hub img{width:100%;height:100%;object-fit:cover}
+.planet{position:absolute;left:50%;top:50%;width:96px;margin-left:-48px;margin-top:-28px;padding:0;border:0;background:none;color:#f4f1ea;font:800 13px/1.25 Body,system-ui,sans-serif;cursor:pointer;text-align:center;will-change:transform}
+.planet i{display:block;width:52px;height:52px;margin:0 auto 5px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff9,transparent 32%),var(--p);box-shadow:inset -9px -10px 0 #0003,0 0 18px var(--p);transition:scale .35s cubic-bezier(.3,1.6,.4,1)}
+.planet.r i::after{content:"";display:block;width:74px;height:18px;margin:17px 0 0 -11px;border:3px solid #fff9;border-radius:50%;border-top-color:transparent;rotate:-16deg}
+.planet span{display:inline-block;background:#121622cc;border-radius:99px;padding:2px 8px}
+.planet.on i{scale:1.45}
+.planet.on span{background:#ffb547;color:#1b1a2e}
+.chips li.on{background:#ffb547!important;color:#1b1a2e!important}
 #wa{position:fixed;z-index:40;left:12px;bottom:14px;width:58px;height:58px;display:block;animation:wfloat 3.2s ease-in-out infinite}
 #wa .wf{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#ffd58a,#ff8a5c);border:2.5px solid #1b1a2e;box-shadow:0 0 0 2.5px #f4f1ea,0 10px 20px #0008;transition:scale .2s cubic-bezier(.3,2,.4,1),rotate .2s}
 #wa .wf img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -856,5 +872,28 @@ m.classList.add('away');
 new IntersectionObserver(function(es){var e=es[es.length-1];
  if(e.intersectionRatio>.4){m.classList.remove('away');u.classList.add('landed');document.documentElement.classList.add('atmoon')}
  else{u.classList.remove('landed');document.documentElement.classList.remove('atmoon');if(!e.isIntersecting)m.classList.add('away')}},{threshold:[0,.4]}).observe(m)})()</script>
+<script>(function(){var wrap=document.querySelector('#skills .wrap'),av=document.querySelector('.face img');if(!wrap)return;
+var groups=[].slice.call(wrap.querySelectorAll('.group')),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag,cls,par){var e=document.createElement(tag);e.className=cls;if(par)par.appendChild(e);return e}
+var box=el('div','galaxy'),tabs=el('div','gtabs',box),space=el('div','space',box),ring=el('div','ring',space),hub=el('div','hub',space);
+if(av){var im=el('img','',hub);im.src=av.src;im.alt=''}
+var cols=['#61dafb','#8f86c9','#3b82f6','#f2c94c','#ff7a45','#35c08a'],list=[],sel=null,a=0,raf=0,seen=false,last=0;
+function show(g){list.forEach(function(p){p.b.remove()});pick(null);
+ list=[].slice.call(groups[g].querySelectorAll('li')).map(function(li,i){var b=el('button','planet'+(i%3===1?' r':''),space);b.type='button';b.style.setProperty('--p',cols[(i+g*2)%6]);el('i','',b);el('span','',b).textContent=li.textContent;
+  var p={b:b,li:li};b.addEventListener('click',function(){pick(sel===p?null:p)});return p});
+ [].forEach.call(tabs.children,function(t,i){t.setAttribute('aria-pressed',String(i===g))});born=performance.now();place();run()}
+var born=0;
+function pick(p){if(sel){sel.b.classList.remove('on');sel.li.classList.remove('on')}sel=p;if(p){p.b.classList.add('on');p.li.classList.add('on')}run()}
+function place(){var w=space.clientWidth,rx=Math.min(250,w/2-48),ry=128,n=list.length,k=calm?1:Math.min(1,(performance.now()-born)/700),o=1-Math.pow(1-k,3);
+ ring.style.cssText='left:'+(w/2-rx)+'px;top:'+(180-ry)+'px;width:'+2*rx+'px;height:'+2*ry+'px';
+ list.forEach(function(p,i){var th=a+i*6.283/n+Math.PI/2+(1-o)*2,x=Math.cos(th)*rx*o,y=Math.sin(th)*ry*o,d=(Math.sin(th)+1)/2;
+  p.b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+(.8+.28*d).toFixed(3)+')';p.b.style.zIndex=p===sel?90:(d>.5?60:20)+Math.round(d*10)})}
+function loop(t){raf=0;if(!seen)return;var dt=Math.min(50,t-(last||t));last=t;if(!sel)a+=dt*.00022;place();if(!sel||t-born<800)raf=requestAnimationFrame(loop);else last=0}
+function run(){if(!calm&&seen&&!raf){last=0;raf=requestAnimationFrame(loop)}}
+groups.forEach(function(g,i){var b=el('button','',tabs);b.type='button';b.textContent=g.querySelector('h3').textContent;b.addEventListener('click',function(){show(i)})});
+wrap.insertBefore(box,groups[0]);show(0);
+addEventListener('resize',place);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){var v=e[e.length-1].isIntersecting;if(v&&!seen){born=performance.now()}seen=v;run()}).observe(space);else{seen=true;run()}
+})()</script>
 </body>
 </html>
