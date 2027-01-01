@@ -289,12 +289,6 @@ html[data-look] .exp .job{border:2.5px solid #1b1a2e;box-shadow:7px 8px 0 var(--
 .has3d .stage3d{display:block}
 .has3d .desk{display:none}
 @media (min-width:900px){
-:is(.has3d .hero,.hero.gl){padding:96px 0 90px}
-:is(.has3d .hero,.hero.gl) .wrap{width:100%;max-width:1240px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:24px;align-items:center}
-:is(.has3d .hero,.hero.gl) .wrap>*{grid-column:1;justify-self:start}
-:is(.has3d .hero,.hero.gl) h1{font-size:clamp(60px,7.4vw,112px)}
-:is(.has3d .hero,.hero.gl) .stage3d{grid-column:2;grid-row:1/span 5;justify-self:stretch;height:min(76vh,660px);margin:0}
-:is(.has3d .hero,.hero.gl) .tap{grid-column:2;justify-self:center}
 }
 
 /* top block: sticker badge, extruded name, tech chips, key-style buttons */
@@ -338,7 +332,6 @@ html[data-look] .hero h1 em .l.hop{box-shadow:0 .2cqw 0 #c9601f,0 .2cqw 0 2px #1
 .cur{display:inline-block;width:.55em;height:1.05em;vertical-align:-.16em;margin-left:4px;background:#ffb547;animation:blink 1s steps(1) infinite}
 @keyframes word{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:0}}
-@media (min-width:900px){:is(.has3d .hero,.hero.gl) h1{font-size:96px}}
 @media (prefers-reduced-motion:reduce){.js .role.type .w{opacity:1}.cur{animation:none}}
 @media (max-width:480px){html[data-look] .hero .btn{flex:1 1 0;justify-content:center;padding:13px 8px;gap:7px;font-size:15px;white-space:nowrap}.hero .btns{gap:12px}.btn svg{width:17px;height:17px}}
 @media (max-width:340px){html[data-look] .hero .btn{font-size:13px}.btn svg{display:none}}
@@ -352,6 +345,25 @@ html[data-look] .hero h1 em .l.hop{box-shadow:0 .2cqw 0 #c9601f,0 .2cqw 0 2px #1
 #up.go .fire{opacity:1}
 #up.go svg{animation:lift .7s ease-in}
 @keyframes lift{45%{translate:0 -34px;opacity:0}46%{translate:0 30px;opacity:0}}
+/* the island opens the page */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{padding:66px 0 70px}
+:is(.has3d .hero,.hero.gl){padding:66px 0 70px}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.hero .hi{position:relative;z-index:4;margin:4px 0 0}
+.hero .stage3d{align-self:stretch;height:clamp(260px,46svh,480px);margin:0 -20px}
+.hero .desk{margin-top:52px;align-self:stretch}
+.hero .tap{margin:2px 0 14px}
+.hero .role{margin:0}
+.hero .btns{justify-content:center;margin-top:24px;width:100%;max-width:560px}
+@media (max-width:899px) and (max-height:720px){.hero .role{font-size:16px;line-height:1.75;padding-bottom:10px}.hero .btns{margin-top:14px}.hero .tap{margin-bottom:8px}}
+@media (min-width:900px){
+.hero .wrap{display:grid;grid-template-columns:minmax(0,560px) auto;justify-content:center;column-gap:36px;align-items:center}
+.hero .stage3d,.hero .desk,.hero .tap{grid-column:1/-1;justify-self:stretch}
+.hero .stage3d{height:clamp(340px,100vh - 360px,640px);margin:0}
+.hero .hi{position:absolute;left:24px;top:24px}
+.hero .btns{margin:0;width:auto}
+}
 #wa{position:fixed;z-index:40;left:12px;bottom:14px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#1faa53;box-shadow:0 8px 20px #0007;transition:transform .2s}
 #wa:hover{transform:scale(1.08)}#wa:focus-visible{outline:3px solid #ffb547;outline-offset:3px}#wa svg{width:30px;height:30px}
 @supports(bottom:env(safe-area-inset-bottom)){#wa{bottom:calc(14px + env(safe-area-inset-bottom))}#up{bottom:calc(14px + env(safe-area-inset-bottom))}}
@@ -372,10 +384,8 @@ html.ready{scroll-behavior:smooth}
 <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Journey</a><a href="#contact">Hire</a></nav>
 
 <section class="hero" id="top"><div class="wrap">
+<h1 class="sr">Tarek Eltohamy, Front-End Developer</h1>
 <span class="hi"><i aria-hidden="true"></i>Open to work<b aria-hidden="true">👋</b></span>
-<h1 aria-label="Tarek Eltohamy"><span aria-hidden="true" data-split>Tarek</span><em aria-hidden="true" data-split>Eltohamy</em></h1>
-<p class="role">Front-end developer at <span class="gx">geexar</span>. I build <span class="chip k1">React</span> and <span class="chip k2">Next.js</span> interfaces in <span class="chip k3">TypeScript</span>.</p>
-<div class="btns"><a class="btn fill" href="#work">See my work<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a><a class="btn" href="cv.pdf" download="Tarek_Eltohamy_CV.pdf">Download CV<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M13 10v7M10 14l3 3 3-3"/></svg></a></div>
 <div class="stage3d" role="img" aria-label="A 3D island where an astronaut works at a desk in front of a screen showing my projects"></div>
 <div class="desk">
 <div class="rig">
@@ -385,6 +395,8 @@ html.ready{scroll-behavior:smooth}
 </div>
 </div>
 <span class="tap" aria-live="off"></span>
+<p class="role">I'm <span class="gx">Tarek Eltohamy</span>, a front-end developer at geexar. I build <span class="chip k1">React</span> and <span class="chip k2">Next.js</span> interfaces in <span class="chip k3">TypeScript</span>.</p>
+<div class="btns"><a class="btn fill" href="#work">See my work<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a><a class="btn" href="cv.pdf" download="Tarek_Eltohamy_CV.pdf">Download CV<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M13 10v7M10 14l3 3 3-3"/></svg></a></div>
 </div></section>
 
 <section class="band" aria-hidden="true"><div class="track"><span>React ✦ Next.js ✦ TypeScript ✦ Redux Toolkit ✦ Tailwind CSS ✦ REST APIs ✦</span><span>React ✦ Next.js ✦ TypeScript ✦ Redux Toolkit ✦ Tailwind CSS ✦ REST APIs ✦</span></div></section>
