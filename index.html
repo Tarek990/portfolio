@@ -448,6 +448,9 @@ html.lock{overflow:hidden}
 #case li p{margin:4px 0 0;font-weight:700;line-height:1.5}
 #case .go{display:block;text-align:center;background:#ffb547;color:#1b1a2e;font-weight:800;text-decoration:none;border-radius:14px;padding:12px;box-shadow:0 5px 0 #c9601f}
 @media (prefers-reduced-motion:reduce){#case[open],#case[open] li{animation:none}}
+/* camera flight between sections */
+.hero .wrap{perspective:1100px}
+#warp{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
 #wa{position:fixed;z-index:40;left:12px;bottom:14px;width:58px;height:58px;display:block;animation:wfloat 3.2s ease-in-out infinite}
 #wa .wf{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#ffd58a,#ff8a5c);border:2.5px solid #1b1a2e;box-shadow:0 0 0 2.5px #f4f1ea,0 10px 20px #0008;transition:scale .2s cubic-bezier(.3,2,.4,1),rotate .2s}
 #wa .wf img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -735,5 +738,53 @@ d.showModal();d.scrollTop=0;document.documentElement.classList.add('lock')});
 q('.x').addEventListener('click',function(){d.close()});
 d.addEventListener('click',function(e){if(e.target===d)d.close()});
 d.addEventListener('close',function(){document.documentElement.classList.remove('lock')})})()</script>
+<canvas id="warp" aria-hidden="true" hidden></canvas>
+<script>(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function $(s){return [].slice.call(document.querySelectorAll(s))}
+var blocks=$('.about .wrap>*,.work>.wrap>h2,#process h2,.slider,.skills .wrap>*,.exp .wrap>h2,.job,.contact .wrap>*:not(.sea)'),
+stage=document.querySelector('.stage3d'),hero=document.getElementById('top'),q=false,px=0,py=0;
+function top(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y-scrollY}
+function cl(v){return v<0?0:v>1?1:v}
+/* each block comes out of the distance, then the camera flies past it */
+function fly(){q=false;var h=innerHeight,end=document.documentElement.scrollHeight-h-scrollY;
+ var m=blocks.map(function(e){var y=top(e);return [y,y+e.offsetHeight]});
+ blocks.forEach(function(e,i){
+  var a=cl((m[i][0]-h*.62)/(h*.38))*cl(end/(h*.4)),o=cl((h*.2-m[i][1])/(h*.2)),s=e.style;
+  s.scale=a||o?(1-.24*a+.14*o).toFixed(3):'';
+  s.translate=a?'0 '+(a*70).toFixed(1)+'px':'';
+  s.rotate=a?'x '+(a*28).toFixed(1)+'deg':'';
+  s.opacity=o?(1-.6*o).toFixed(2):'';
+ });
+ var p=cl(scrollY/(hero.offsetHeight*.55));
+ if(stage){stage.style.scale=p?(1+.5*p).toFixed(3):'';stage.style.opacity=p?(1-.75*p).toFixed(2):'';}
+}
+function ask(){if(!q){q=true;requestAnimationFrame(fly)}}
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);ask();
+/* the island and a few pieces lean toward the finger or mouse */
+var lean=$('.stage3d,.coin,.stat,.skills .group'),tq=false;
+function tilt(){tq=false;lean.forEach(function(e){var r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ var dx=Math.max(-1,Math.min(1,(px-r.left-r.width/2)/(innerWidth/2))),dy=Math.max(-1,Math.min(1,(py-r.top-r.height/2)/(innerHeight/2))),d=Math.hypot(dx,dy);
+ e.style.transition='rotate .25s ease-out';e.style.rotate=d?(-dy/d).toFixed(3)+' '+(dx/d).toFixed(3)+' 0 '+(Math.min(1,d)*(e===stage?10:16)).toFixed(1)+'deg':''})}
+function move(x,y){px=x;py=y;if(!tq){tq=true;requestAnimationFrame(tilt)}}
+function rest(){lean.forEach(function(e){e.style.rotate=''})}
+addEventListener('pointermove',function(e){move(e.clientX,e.clientY)},{passive:true});
+addEventListener('touchstart',function(e){move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+addEventListener('touchmove',function(e){move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+addEventListener('touchend',rest,{passive:true});document.documentElement.addEventListener('pointerleave',rest);
+/* tapping a link in the menu: warp to that part of the world */
+var c=document.getElementById('warp'),g=c.getContext('2d'),raf=0;
+document.addEventListener('click',function(ev){var a=ev.target.closest('a[href^="#"]');if(!a||!g)return;
+ var w=c.width=innerWidth,h=c.height=innerHeight,t0=0,n=[],col=['#fff','#ffb547','#61dafb','#ff6fa5'];
+ for(var i=0;i<90;i++)n.push([Math.random()*6.283,.05+Math.random(),col[i%4]]);
+ var down=(document.querySelector(a.getAttribute('href'))||hero).getBoundingClientRect().top>0?1:-1;
+ c.hidden=false;cancelAnimationFrame(raf);
+ raf=requestAnimationFrame(function draw(now){t0=t0||now;var k=(now-t0)/900;g.clearRect(0,0,w,h);
+  if(k>=1){c.hidden=true;return}
+  var R=Math.hypot(w,h)/2,f=Math.sin(Math.PI*k);g.lineCap='round';
+  n.forEach(function(s){var r=((s[1]+k*1.6*down+2)%1)*R,l=r*.35*f+2,x=Math.cos(s[0]),y=Math.sin(s[0]);
+   g.strokeStyle=s[2];g.globalAlpha=f*.85;g.lineWidth=1+2.5*r/R;g.beginPath();g.moveTo(w/2+x*(r+40),h/2+y*(r+40));g.lineTo(w/2+x*(r+40+l),h/2+y*(r+40+l));g.stroke()});
+  raf=requestAnimationFrame(draw)})});
+})()</script>
 </body>
 </html>
