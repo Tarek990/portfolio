@@ -50,7 +50,6 @@ h1 em{font-style:normal;display:block;font-size:.52em;color:var(--sun)}
 .ring img{position:absolute;top:8%;left:50%;width:min(62%,440px);aspect-ratio:900/633;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 24px 40px #0007;pointer-events:none}
 .tap{display:block;text-align:center;font-size:14px;font-weight:700;opacity:.85;margin-top:18px}
 
-.band{background:var(--sun);padding:20px 0 50px;overflow:hidden;z-index:1}
 .track{display:flex;width:max-content;animation:run 22s linear infinite;font:800 26px/1.4 Disp,sans-serif}
 .track span{padding-right:28px;white-space:nowrap}
 @keyframes run{to{transform:translateX(-50%)}}
@@ -127,12 +126,31 @@ html[data-look] .card li{font-weight:700}
 /* rocket that flies section to section, and a sea to land by */
 @keyframes burn{to{transform:scaleY(1.45)}}
 .about h2,.work h2,.process h2,.skills h2,.exp h2,.contact h2{padding-right:58px}
-.sea{position:relative;height:130px;margin:40px -20px -56px;overflow:hidden;perspective:500px}
-.sea .w{position:absolute;left:0;bottom:0;width:200%;height:70px;animation:run 9s linear infinite}
-.sea .w2{height:52px;animation-duration:6s;animation-direction:reverse;z-index:2}
-.sea svg{display:block;width:100%;height:100%}
-.sea .boat{position:absolute;z-index:1;bottom:30px;left:0;width:74px;animation:sail 14s ease-in-out infinite alternate}
-@keyframes sail{0%{left:4%;transform:rotate(-7deg) rotateY(0)}46%{transform:rotate(7deg) rotateY(0)}54%{transform:rotate(-5deg) rotateY(180deg)}100%{left:74%;transform:rotate(6deg) rotateY(180deg)}}
+.moonbase{position:relative;height:250px;margin:28px -20px 0;overflow:hidden}
+.moon{position:absolute;left:50%;bottom:-430px;width:760px;height:520px;margin-left:-380px;border-radius:50%;background:radial-gradient(circle at 50% 8%,#d9d4ff,#8f86c9 38%,#4d4788 75%);box-shadow:0 0 44px #8f86c977}
+.moon i{position:absolute;border-radius:50%;background:#6f67ad88;box-shadow:inset 0 4px 0 #4d478866}
+.moon i:nth-child(1){left:31%;top:7%;width:58px;height:15px}.moon i:nth-child(2){left:55%;top:11%;width:84px;height:20px}.moon i:nth-child(3){left:44%;top:3%;width:30px;height:8px}
+.dome{position:absolute;left:50%;margin-left:-40px;bottom:80px;width:80px;height:50px}
+.flag{position:absolute;left:35%;bottom:74px;width:60px;height:86px;overflow:visible}
+.flag .cloth{transform-origin:10px 24px;animation:wave 2.6s ease-in-out infinite alternate}
+@keyframes wave{from{transform:skewY(-5deg) scaleX(.94)}to{transform:skewY(5deg) scaleX(1)}}
+.astro{position:absolute;left:35%;margin-left:-62px;bottom:64px;width:66px;height:108px}
+.astro .man{width:100%;height:100%}
+.sat{position:absolute;left:50%;top:18px;width:0;height:0}
+.sat div{width:56px;margin-left:-28px;animation:orbit 11s linear infinite}
+.sat svg{display:block;width:56px;height:28px}
+@keyframes orbit{0%{transform:translate(-130px,34px) scale(.7) rotate(-14deg)}25%{transform:translate(0,58px) scale(1.15) rotate(0)}50%{transform:translate(130px,34px) scale(.7) rotate(14deg)}75%{transform:translate(0,6px) scale(.45) rotate(0)}100%{transform:translate(-130px,34px) scale(.7) rotate(-14deg)}}
+.lander{position:absolute;right:16%;bottom:76px;width:56px;height:74px;padding:0;border:0;background:none;cursor:pointer;transition:transform 1.8s cubic-bezier(.22,.8,.3,1)}
+.lander svg{display:block;width:100%;height:100%;overflow:visible}
+.lander .fire{transform-origin:20px 40px;transition:opacity .4s 1.7s;opacity:0}
+.moonbase.away .lander{transform:translate(70px,-230px) rotate(-32deg);transition:none}
+.moonbase.away .lander .fire{opacity:1;transition:none}
+#up.landed{opacity:0;pointer-events:none}
+.build{text-align:center;font-weight:800;font-size:19px;margin:14px 0 4px}
+.build a{color:#ffb547}
+.contact .foot{text-align:center;padding-bottom:64px}
+html.atmoon #wa .wt{display:none}
+@media (prefers-reduced-motion:reduce){.flag .cloth,.sat div{animation:none}.lander{transition:none}}
 
 
 /* process slider with flip cards */
@@ -505,8 +523,6 @@ html.ready{scroll-behavior:smooth}
 </div>
 </div></section>
 
-<section class="band" aria-hidden="true"><div class="track"><span>React ✦ Next.js ✦ TypeScript ✦ Redux Toolkit ✦ Tailwind CSS ✦ REST APIs ✦</span><span>React ✦ Next.js ✦ TypeScript ✦ Redux Toolkit ✦ Tailwind CSS ✦ REST APIs ✦</span></div></section>
-
 <section class="about" id="about"><div class="wrap rv">
 <div class="coin" aria-hidden="true"><div><span class="me"></span><span>&lt;/&gt;</span></div></div><h2>Hello!</h2>
 <p class="big">I'm Tarek, a front-end developer in Mansoura, Egypt. I turn designs into <mark>fast, responsive interfaces</mark> that real people use.</p>
@@ -559,7 +575,15 @@ html.ready{scroll-behavior:smooth}
 <a class="mail" href="mailto:tarekeltohamy74@gmail.com">tarekeltohamy74<wbr>@gmail.com</a>
 <a class="mail" href="tel:+201009003499">+20 100 900 3499</a>
 <div class="btns"><a class="btn fill" href="cv.pdf" download="Tarek_Eltohamy_CV.pdf">Download CV</a><a class="btn" href="https://www.linkedin.com/in/tarek-eltohamy-7796192b2" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Tarek990" target="_blank" rel="noopener">GitHub</a></div>
-<div class="sea" aria-hidden="true"><div class="w"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 30 Q75 0 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V70 H0Z" fill="#12c2e9" opacity=".55"/></svg></div><svg class="boat" viewBox="0 0 74 62"><path d="M36 2v40H10z" fill="#fff"/><path d="M41 12l22 30H41z" fill="#ffd23f"/><path d="M4 45h66l-12 15H18z" fill="#ff5a3c"/></svg><div class="w w2"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 30 Q75 0 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V70 H0Z" fill="#1769c9"/></svg></div></div>
+<div class="moonbase">
+<div class="sat" aria-hidden="true"><div><svg viewBox="0 0 60 30"><path d="M2 8h17v14H2zM41 8h17v14H41z" fill="#57c7de" stroke="#1b1a2e" stroke-width="2.5"/><path d="M19 15h22" stroke="#fff" stroke-width="3"/><rect x="23" y="8" width="14" height="14" rx="4" fill="#ffb547" stroke="#1b1a2e" stroke-width="2.5"/></svg></div></div>
+<div class="moon" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="dome" viewBox="0 0 90 56" aria-hidden="true"><path d="M8 52a37 37 0 0 1 74 0z" fill="#f4f1ea" stroke="#1b1a2e" stroke-width="3"/><path d="M36 52V38a9 9 0 0 1 18 0v14z" fill="#ffb547" stroke="#1b1a2e" stroke-width="3"/><circle cx="24" cy="38" r="5" fill="#57c7de" stroke="#1b1a2e" stroke-width="2.5"/><circle cx="66" cy="38" r="5" fill="#57c7de" stroke="#1b1a2e" stroke-width="2.5"/><path d="M45 15V3" stroke="#f4f1ea" stroke-width="3"/><circle cx="45" cy="4" r="3.5" fill="#ff5a3c"/></svg>
+<svg class="flag" viewBox="0 0 70 100" aria-hidden="true"><path d="M8 4v94" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round"/><g class="cloth"><path d="M10 7q14-7 28 0t28 0v34q-14 7-28 0t-28 0z" fill="#ff5a3c" stroke="#1b1a2e" stroke-width="2.5"/><text x="37" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="monospace">&lt;/&gt;</text></g></svg>
+<div class="astro" aria-hidden="true"></div>
+<button type="button" class="lander" aria-label="Back to top"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="fire" d="M14 38q6 20 12 0z" fill="#ffb547"/><path d="M13 40C8 30 8 13 20 3c12 10 12 27 7 37z" fill="#fff" stroke="#1b1a2e" stroke-width="2.5"/><path d="M11 27L4 33v11l9-5M29 27l7 6v11l-9-5" fill="#ff5a3c" stroke="#1b1a2e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="#57c7de" stroke="#1b1a2e" stroke-width="2.5"/></svg></button>
+</div>
+<p class="build">Let's build something. <a href="mailto:tarekeltohamy74@gmail.com">Email me</a></p>
 <p class="foot">Languages: Arabic, English · © 2026 Tarek Eltohamy</p>
 </div></section>
 
@@ -687,6 +711,7 @@ html.ready{scroll-behavior:smooth}
   }
   function paint(){
     queued=false;
+    $('.rv:not(.in)').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight-40)e.classList.add('in')});
     var max=document.documentElement.scrollHeight-innerHeight;
     bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
     var tl=document.querySelector('.line'),lr=tl.getBoundingClientRect(),q=calm?1:Math.min(1,Math.max(0,(innerHeight*.7-lr.top)/lr.height));
@@ -747,7 +772,7 @@ d.addEventListener('close',function(){document.documentElement.classList.remove(
 <script>(function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function $(s){return [].slice.call(document.querySelectorAll(s))}
-var blocks=$('.about .wrap>*,.work>.wrap>h2,#process h2,.slider,.skills .wrap>*,.exp .wrap>h2,.job,.contact .wrap>*:not(.sea)'),
+var blocks=$('.about .wrap>*,.work>.wrap>h2,#process h2,.slider,.skills .wrap>*,.exp .wrap>h2,.job,.contact .wrap>*:not(.moonbase)'),
 stage=document.querySelector('.stage3d'),hero=document.getElementById('top'),q=false,px=0,py=0;
 function top(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y-scrollY}
 function cl(v){return v<0?0:v>1?1:v}
@@ -792,7 +817,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('a[href^=
   raf=requestAnimationFrame(draw)})});
 })()</script>
 <script>(function(){
-var skies=[].slice.call(document.querySelectorAll('section:not(.band)')).map(function(s){var w=document.createElement('div'),c=document.createElement('canvas');w.className='skyw';w.setAttribute('aria-hidden','true');w.appendChild(c);s.insertBefore(w,s.firstChild);return{s:s,c:c,g:c.getContext&&c.getContext('2d')}});
+var skies=[].slice.call(document.querySelectorAll('section')).map(function(s){var w=document.createElement('div'),c=document.createElement('canvas');w.className='skyw';w.setAttribute('aria-hidden','true');w.appendChild(c);s.insertBefore(w,s.firstChild);return{s:s,c:c,g:c.getContext&&c.getContext('2d')}});
 if(!skies.length||!skies[0].g)return;
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,W,H,g,stars=[],clouds=[],col=['#ffffff','#ffb547','#61dafb','#ff6fa5'],px=0,last=0,sy=scrollY,v=0,cloud=document.createElement('canvas');
 cloud.width=320;cloud.height=160;
@@ -823,5 +848,13 @@ if(calm)addEventListener('scroll',function(){draw(0)},{passive:true});
 addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5},{passive:true});
 size();if(calm)draw(0);else requestAnimationFrame(loop);
 })()</script>
+<script>(function(){var m=document.querySelector('.moonbase'),u=document.getElementById('up');if(!m)return;
+var man=document.querySelector('.walk .man');if(man)m.querySelector('.astro').appendChild(man.cloneNode(true));
+m.querySelector('.lander').addEventListener('click',function(){u.click()});
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+m.classList.add('away');
+new IntersectionObserver(function(es){var e=es[es.length-1];
+ if(e.intersectionRatio>.4){m.classList.remove('away');u.classList.add('landed');document.documentElement.classList.add('atmoon')}
+ else{u.classList.remove('landed');document.documentElement.classList.remove('atmoon');if(!e.isIntersecting)m.classList.add('away')}},{threshold:[0,.4]}).observe(m)})()</script>
 </body>
 </html>
