@@ -386,6 +386,40 @@ html[data-look] .hero h1 em .l.hop{box-shadow:0 .2cqw 0 #c9601f,0 .2cqw 0 2px #1
 .card .mine b{transition:transform .5s cubic-bezier(.3,1.7,.4,1)}
 .card:hover .mine b,.card:active .mine b{transform:rotateX(360deg)}
 @media (prefers-reduced-motion:reduce){.card .mine b{transition:none}}
+/* the two cards act out what they say */
+.slab{overflow:hidden}
+.slab::after{content:"";position:absolute;top:-40%;bottom:-40%;width:46px;left:-90px;rotate:18deg;background:#ffffff80;filter:blur(6px);pointer-events:none}
+.slab.in::after{animation:shine 4.5s ease-in-out 1s infinite}
+.slab.s2.in::after{animation-delay:2.2s}
+@keyframes shine{0%,55%{left:-90px}85%,100%{left:115%}}
+.art{position:relative;height:104px;margin:0 0 12px;border-radius:12px;background:#121622;border:2px solid #1b1a2e;overflow:hidden;perspective:600px}
+.build .lp,.build .ph{position:absolute;bottom:12px;display:grid;gap:5px;padding:6px;background:#f4f1ea;border:2.5px solid #8f86c9;border-radius:8px}
+.build .lp{left:calc(50% - 88px);width:132px;height:80px;grid-template-columns:1fr 1fr 1fr;grid-template-rows:14px 1fr;transform:rotateY(14deg)}
+.build .ph{left:calc(50% + 52px);width:38px;height:68px;grid-template-rows:12px 1fr 1fr;transform:rotateY(-18deg)}
+.build i{border-radius:4px;border:1.5px dashed #8f86c9}
+.build .lp i:first-child{grid-column:1/-1}
+.slab.in .build i{animation:paint 4.2s cubic-bezier(.3,1.6,.4,1) infinite}
+.build .lp i:nth-child(1),.build .ph i:nth-child(1){--c:#ff5a3c;--d:0s}
+.build .lp i:nth-child(2),.build .ph i:nth-child(2){--c:#ffb547;--d:.25s}
+.build .lp i:nth-child(3),.build .ph i:nth-child(3){--c:#35c08a;--d:.5s}
+.build .lp i:nth-child(4){--c:#61dafb;--d:.75s}
+.build i{animation-delay:var(--d)!important}
+@keyframes paint{0%,12%{background:transparent;transform:scale(1)}22%{background:var(--c);transform:scale(1.12);border:1.5px solid #1b1a2e}30%,82%{background:var(--c);transform:scale(1);border:1.5px solid #1b1a2e}92%,100%{background:transparent;transform:scale(1)}}
+.aim .tg{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:repeating-radial-gradient(circle,#ff5a3c 0 8px,#f4f1ea 8px 16px);border:2px solid #1b1a2e;transform:rotateX(18deg)}
+.aim .orb{position:absolute;left:50%;top:50%;width:0;height:0}
+.aim .orb span{position:absolute;left:-14px;top:-14px;font-size:24px;line-height:28px;translate:64px 0}
+.slab.in .aim .orb{animation:orbit 5s linear infinite}
+.slab.in .aim .orb span{animation:upright 5s linear infinite}
+.slab.in .aim .tg{animation:beat 2.5s ease-in-out infinite}
+@keyframes orbit{0%{transform:scaleY(.55) rotate(0)}100%{transform:scaleY(.55) rotate(360deg)}}
+@keyframes upright{0%{transform:rotate(90deg) scaleY(1.8)}25%{transform:rotate(90deg) scale(1.15)}50%{transform:rotate(90deg) scaleY(1.8)}75%{transform:rotate(90deg) scale(1.15)}100%{transform:rotate(90deg) scaleY(1.8)}}
+@keyframes beat{50%{scale:1.1}}
+.pop{display:inline-block;background:#ffb547;border:2px solid #1b1a2e;border-radius:9px;padding:0 8px;box-shadow:0 4px 0 #c9601f;line-height:1.35}
+.pop.p2{background:#61dafb;box-shadow:0 4px 0 #2f9fb0}
+.slab.in .pop{animation:jump 3.2s cubic-bezier(.3,1.8,.4,1) infinite}
+.slab.in .pop.p2{animation-delay:1.6s}
+@keyframes jump{0%,30%,100%{translate:0 0;rotate:x 0deg}14%{translate:0 -6px;rotate:x 360deg}}
+@media (prefers-reduced-motion:reduce){.slab *,.slab::after{animation:none!important}.build i{background:var(--c)}}
 #wa{position:fixed;z-index:40;left:12px;bottom:14px;width:58px;height:58px;display:block;animation:wfloat 3.2s ease-in-out infinite}
 #wa .wf{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#ffd58a,#ff8a5c);border:2.5px solid #1b1a2e;box-shadow:0 0 0 2.5px #f4f1ea,0 10px 20px #0008;transition:scale .2s cubic-bezier(.3,2,.4,1),rotate .2s}
 #wa .wf img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -430,8 +464,8 @@ html.ready{scroll-behavior:smooth}
 <p class="role">I'm <span class="gx">Tarek Eltohamy</span>, a front-end developer at geexar. I build <span class="chip k1">React</span> and <span class="chip k2">Next.js</span> interfaces in <span class="chip k3">TypeScript</span>.</p>
 <div class="btns"><a class="btn fill" href="#work">See my work<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a><a class="btn" href="cv.pdf" download="Tarek_Eltohamy_CV.pdf">Download CV<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M13 10v7M10 14l3 3 3-3"/></svg></a></div>
 <div class="pitch">
-<div class="slab s1"><b><i aria-hidden="true">🛠️</i>What I do</b><p>I turn designs into fast websites that work on any phone or laptop.</p></div>
-<div class="slab s2"><b><i aria-hidden="true">🎯</i>What I'm looking for</b><p>A front-end role or a freelance project.</p></div>
+<div class="slab s1"><div class="art build" aria-hidden="true"><div class="lp"><i></i><i></i><i></i><i></i></div><div class="ph"><i></i><i></i><i></i></div></div><b><i aria-hidden="true">🛠️</i>What I do</b><p>I turn designs into fast websites that work on any phone or laptop.</p></div>
+<div class="slab s2"><div class="art aim" aria-hidden="true"><div class="tg"></div><div class="orb"><span>🚀</span></div></div><b><i aria-hidden="true">🎯</i>What I'm looking for</b><p>A <span class="pop p1">front-end role</span> or a <span class="pop p2">freelance project</span>.</p></div>
 </div>
 </div></section>
 
