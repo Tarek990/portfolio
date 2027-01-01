@@ -5,6 +5,16 @@
 <title>Tarek Eltohamy - Front-End Developer (React, Next.js, TypeScript)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Tarek Eltohamy, front-end developer in Mansoura, Egypt. React, Next.js, TypeScript.">
+<link rel="canonical" href="https://tarek-eltohamy.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tarek-eltohamy.vercel.app/">
+<meta property="og:title" content="Tarek Eltohamy | Front-End Developer">
+<meta property="og:description" content="I build websites with React, Next.js and TypeScript. See my live projects and download my CV.">
+<meta property="og:image" content="https://tarek-eltohamy.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tarek Eltohamy, front-end developer, next to a cartoon astronaut on a 3D island">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/unbounded.58a901d7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/figtree.aadba6ec.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -420,6 +430,30 @@ html[data-look] .hero h1 em .l.hop{box-shadow:0 .2cqw 0 #c9601f,0 .2cqw 0 2px #1
 .slab.in .pop.p2{animation-delay:1.6s}
 @keyframes jump{0%,30%,100%{translate:0 0;rotate:x 0deg}14%{translate:0 -6px;rotate:x 360deg}}
 @media (prefers-reduced-motion:reduce){.slab *,.slab::after{animation:none!important}.build i{background:var(--c)}}
+/* case study sheet */
+.card .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card .more{font:800 15px/1.4 Body,system-ui,sans-serif;cursor:pointer;color:#1b1a2e;background:#f4f1ea;border:2px solid #1b1a2e;border-radius:99px;padding:10px 18px;box-shadow:0 5px 0 #8f86c9;transition:translate .1s,box-shadow .1s}
+.card .more:active{translate:0 4px;box-shadow:0 1px 0 #8f86c9}
+.js:not(.nodlg) .card .more{display:inline-block}
+html:not(.js) .card .more{display:none}
+html.lock{overflow:hidden}
+#case{margin:auto;width:min(560px,calc(100% - 28px));max-height:min(86dvh,760px);padding:0;border:2.5px solid #1b1a2e;border-radius:22px;background:#1d2338;color:#f4f1ea;box-shadow:0 10px 0 #8f86c9,0 30px 60px #000a;overscroll-behavior:contain}
+#case::backdrop{background:#07080dcc}
+#case[open]{animation:sheetin .55s cubic-bezier(.3,1.4,.4,1)}
+@keyframes sheetin{from{opacity:0;transform:perspective(900px) rotateX(-55deg) translateY(60px)}}
+#case .sheet{padding:18px}
+#case h3{margin:0 44px 12px 0;font-size:24px;line-height:1.25}
+#case .x{position:sticky;float:right;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:2px solid #1b1a2e;background:#ffb547;color:#1b1a2e;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 4px 0 #c9601f}
+#case img{display:block;width:100%;aspect-ratio:16/9;max-height:34dvh;object-fit:cover;object-position:top;border-radius:14px;border:2px solid #1b1a2e}
+#case ol{list-style:none;margin:16px 0;padding:0;display:grid;gap:14px}
+#case li{background:#f4f1ea;color:#1b1a2e;border-radius:14px;padding:12px 14px;box-shadow:0 5px 0 #35c08a}
+#case li:nth-child(2){box-shadow:0 5px 0 #ffb547}#case li:nth-child(3){box-shadow:0 5px 0 #61dafb}
+#case[open] li{animation:sheetin .6s cubic-bezier(.3,1.4,.4,1) both;animation-delay:.18s}
+#case[open] li:nth-child(2){animation-delay:.3s}#case[open] li:nth-child(3){animation-delay:.42s}
+#case li b{font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+#case li p{margin:4px 0 0;font-weight:700;line-height:1.5}
+#case .go{display:block;text-align:center;background:#ffb547;color:#1b1a2e;font-weight:800;text-decoration:none;border-radius:14px;padding:12px;box-shadow:0 5px 0 #c9601f}
+@media (prefers-reduced-motion:reduce){#case[open],#case[open] li{animation:none}}
 #wa{position:fixed;z-index:40;left:12px;bottom:14px;width:58px;height:58px;display:block;animation:wfloat 3.2s ease-in-out infinite}
 #wa .wf{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#ffd58a,#ff8a5c);border:2.5px solid #1b1a2e;box-shadow:0 0 0 2.5px #f4f1ea,0 10px 20px #0008;transition:scale .2s cubic-bezier(.3,2,.4,1),rotate .2s}
 #wa .wf img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -485,10 +519,10 @@ html.ready{scroll-behavior:smooth}
 <div class="tabs"></div></div></div>
 <div class="wrap">
 <div id="cards">
-<article class="card c1"><img decoding="async" src="assets/benaa.c7bb99b8.webp" alt="Benaa home page"><div><h3>Benaa</h3><p>Front-end work on a multi-supplier marketplace for construction and finishing materials.</p><div class="mine"><b>My part</b><span>Built the UI from scratch and connected the APIs: the marketplace screens, location picker, quote requests and cart.</span></div><ul><li>Marketplace</li><li>Location</li><li>Quotes</li><li>Cart</li></ul><a class="btn" href="https://benaa.com.sa" target="_blank" rel="noopener">Open live site ↗</a></div></article>
-<article class="card c2"><img decoding="async" src="assets/drwael.fddc688e.webp" alt="Dr Wael Mansour home page"><div><h3>Dr Wael Mansour</h3><p>Front-end work on an Arabic website for a bone tumour surgeon, with booking, articles and patient reviews.</p><div class="mine"><b>My part</b><span>Built the UI from scratch and connected the APIs: the Arabic right-to-left pages, booking, articles and patient reviews.</span></div><ul><li>Healthcare</li><li>Booking</li><li>Arabic RTL</li></ul><a class="btn" href="https://drwaelmansour.com" target="_blank" rel="noopener">Open live site ↗</a></div></article>
-<article class="card c3"><img decoding="async" src="assets/npd.ca3bc033.webp" alt="Next Play Digital home page"><div><h3>Next Play Digital</h3><p>Front-end work on an e-commerce marketplace with search, categories, cart and user account.</p><div class="mine"><b>My part</b><span>Built the UI from scratch and connected the APIs: search, categories, cart and the user account.</span></div><ul><li>E-commerce</li><li>Search</li><li>Cart</li></ul><a class="btn" href="https://next-play-digital.geexar.dev" target="_blank" rel="noopener">Open live site ↗</a></div></article>
-<article class="card c4"><img decoding="async" src="assets/geecard.d9ef9351.webp" alt="geecard home page"><div><h3>geecard</h3><p>Front-end work on a storefront for gift cards and game top-ups, with best sellers and featured offers.</p><div class="mine"><b>My part</b><span>Built the UI from scratch and connected the APIs: the storefront, best sellers and featured offers.</span></div><ul><li>Gift cards</li><li>Top-ups</li><li>Offers</li></ul><a class="btn" href="https://giftcards-f.geexar.dev" target="_blank" rel="noopener">Open live site ↗</a></div></article>
+<article class="card c1"><img decoding="async" src="assets/benaa.c7bb99b8.webp" alt="Benaa home page"><div><h3>Benaa</h3><p>Front-end work on a multi-supplier marketplace for construction and finishing materials.</p><div class="mine"><b>My part</b><span>Built the UI from scratch and connected the APIs: the marketplace screens, location picker, quote requests and cart.</span></div><ul><li>Marketplace</li><li>Location</li><li>Quotes</li><li>Cart</li></ul><div class="acts"><a class="btn" href="https://benaa.com.sa" target="_blank" rel="noopener">Open live site ↗</a><button type="button" class="more" data-need="People building or finishing a place need materials from many suppliers, in one spot." data-sol="One marketplace with categories, search, availability by location, a cart and quote requests." data-part="the marketplace screens, location picker, quote requests and cart">How I built it</button></div></div></article>
+<article class="card c2"><img decoding="async" src="assets/drwael.fddc688e.webp" alt="Dr Wael Mansour home page"><div><h3>Dr Wael Mansour</h3><p>Front-end work on an Arabic website for a bone tumour surgeon, with booking, articles and patient reviews.</p><div class="mine"><b>My part</b><span>Built the UI from scratch and connected the APIs: the Arabic right-to-left pages, booking, articles and patient reviews.</span></div><ul><li>Healthcare</li><li>Booking</li><li>Arabic RTL</li></ul><div class="acts"><a class="btn" href="https://drwaelmansour.com" target="_blank" rel="noopener">Open live site ↗</a><button type="button" class="more" data-need="Patients looking for help with bone tumours need clear information in Arabic and an easy way to book." data-sol="A right-to-left website with the doctor’s profile, services, medical articles, patient questions and booking." data-part="the Arabic right-to-left pages, booking, articles and patient reviews">How I built it</button></div></div></article>
+<article class="card c3"><img decoding="async" src="assets/npd.ca3bc033.webp" alt="Next Play Digital home page"><div><h3>Next Play Digital</h3><p>Front-end work on an e-commerce marketplace with search, categories, cart and user account.</p><div class="mine"><b>My part</b><span>Built the UI from scratch and connected the APIs: search, categories, cart and the user account.</span></div><ul><li>E-commerce</li><li>Search</li><li>Cart</li></ul><div class="acts"><a class="btn" href="https://next-play-digital.geexar.dev" target="_blank" rel="noopener">Open live site ↗</a><button type="button" class="more" data-need="Shoppers want physical products and digital codes without moving between different stores." data-sol="One storefront with categories, search, discounted listings, a cart and a user account." data-part="search, categories, cart and the user account">How I built it</button></div></div></article>
+<article class="card c4"><img decoding="async" src="assets/geecard.d9ef9351.webp" alt="geecard home page"><div><h3>geecard</h3><p>Front-end work on a storefront for gift cards and game top-ups, with best sellers and featured offers.</p><div class="mine"><b>My part</b><span>Built the UI from scratch and connected the APIs: the storefront, best sellers and featured offers.</span></div><ul><li>Gift cards</li><li>Top-ups</li><li>Offers</li></ul><div class="acts"><a class="btn" href="https://giftcards-f.geexar.dev" target="_blank" rel="noopener">Open live site ↗</a><button type="button" class="more" data-need="Gamers and gift buyers want to top up or buy a card in a few taps." data-sol="A storefront with clear categories, best sellers and featured offers." data-part="the storefront, best sellers and featured offers">How I built it</button></div></div></article>
 </div></div></section>
 
 <section class="process" id="process"><div class="wrap"><h2>How I build</h2></div>
@@ -694,5 +728,18 @@ u.addEventListener('click',function(){var calm=matchMedia('(prefers-reduced-moti
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.2});s.forEach(function(c){o.observe(c)})}else s.forEach(function(c){c.classList.add('in')});
 if(calm)return;s.forEach(function(c){function tilt(e){var r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*18+'deg')}function flat(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}
 c.addEventListener('pointermove',tilt);c.addEventListener('pointerdown',tilt);['pointerleave','pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,flat)})})})()</script>
+<dialog id="case" aria-labelledby="case-t"><div class="sheet"><button type="button" class="x" aria-label="Close">✕</button>
+<h3 id="case-t"></h3><img decoding="async" alt="">
+<ol><li><b>🧩 The need</b><p class="n"></p></li><li><b>💡 The solution</b><p class="s"></p></li><li><b>🛠️ What I built</b><p class="w"></p></li></ol>
+<a class="go" target="_blank" rel="noopener">Open live site ↗</a></div></dialog>
+<script>(function(){var d=document.getElementById('case');if(!d||!d.showModal){[].forEach.call(document.querySelectorAll('.card .more'),function(b){b.hidden=true});return}
+function q(s){return d.querySelector(s)}
+document.addEventListener('click',function(e){var b=e.target.closest('.more');if(!b)return;var c=b.closest('.card'),im=c.querySelector('img');
+q('#case-t').textContent=c.querySelector('h3').textContent;q('img').src=im.src;q('img').alt=im.alt;q('.n').textContent=b.dataset.need;q('.s').textContent=b.dataset.sol;
+q('.w').textContent='The whole UI from scratch and the API integration: '+b.dataset.part+'.';q('.go').href=c.querySelector('a.btn').href;
+d.showModal();d.scrollTop=0;document.documentElement.classList.add('lock')});
+q('.x').addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('close',function(){document.documentElement.classList.remove('lock')})})()</script>
 </body>
 </html>
